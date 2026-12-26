@@ -1,0 +1,15 @@
+# Intentionally vulnerable web lab. Bound to localhost only. Never expose these ports.
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: lab-juice-shop
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: "no"
+
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: lab-dvwa
+    ports:
+      - "127.0.0.1:8081:80"
+    restart: "no"

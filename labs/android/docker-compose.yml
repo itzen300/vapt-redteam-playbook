@@ -1,0 +1,8 @@
+# MobSF for first-pass static analysis. Bound to localhost only.
+services:
+  mobsf:
+    image: opensecurity/mobile-security-framework-mobsf:latest
+    container_name: lab-mobsf
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: "no"

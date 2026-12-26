@@ -1,0 +1,31 @@
+id: swagger-ui-exposed
+
+info:
+  name: Swagger or OpenAPI documentation exposed
+  author: tazil-khan
+  severity: info
+  description: Detects publicly reachable Swagger UI or OpenAPI documents, which help attackers map the API.
+  tags: api,exposure,swagger
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/swagger-ui/index.html"
+      - "{{BaseURL}}/swagger/index.html"
+      - "{{BaseURL}}/openapi.json"
+      - "{{BaseURL}}/v3/api-docs"
+
+    stop-at-first-match: true
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "swagger-ui"
+          - '"openapi"'
+          - '"swagger"'
+        condition: or

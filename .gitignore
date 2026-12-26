@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets and local config (never commit)
+.env
+*.pem
+*.key
+*.ovpn
+credentials*
+*.kdbx
+
+# Raw captures that may hold real data; keep sanitised copies only
+*.pcap
+*.pcapng
+*.har
+*.apk
+*.ipa
+*.ova
+*.vmdk
+*.iso
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Large generated output
+report/*.pdf.tmp

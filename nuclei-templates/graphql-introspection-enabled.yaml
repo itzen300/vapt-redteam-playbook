@@ -1,0 +1,33 @@
+id: graphql-introspection-enabled
+
+info:
+  name: GraphQL introspection enabled
+  author: tazil-khan
+  severity: low
+  description: Detects GraphQL introspection on the /graphql endpoint, which exposes the full schema.
+  classification:
+    cwe-id: CWE-200
+  tags: graphql,api,misconfig
+
+http:
+  - method: POST
+    path:
+      - "{{BaseURL}}/graphql"
+
+    headers:
+      Content-Type: application/json
+
+    body: '{"query":"{__schema{queryType{name}}}"}'
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "__schema"
+          - "queryType"
+        condition: and

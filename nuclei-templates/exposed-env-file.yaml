@@ -1,0 +1,32 @@
+id: exposed-env-file
+
+info:
+  name: Exposed .env file
+  author: tazil-khan
+  severity: high
+  description: Detects a publicly readable .env file containing secret-like keys.
+  classification:
+    cwe-id: CWE-200
+  tags: exposure,config,env
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.env"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: regex
+        part: body
+        regex:
+          - '(?m)^(APP_KEY|DB_PASSWORD|SECRET_KEY|AWS_SECRET_ACCESS_KEY|API_KEY)\s*='
+
+      - type: word
+        part: header
+        words:
+          - "text/html"
+        negative: true
