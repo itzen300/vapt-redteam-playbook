@@ -1,4 +1,4 @@
-# VAPT and Red Team Playbook
+# VAPT (WAPT) - Red Teaming Experience Playbook
 
 ![CI](https://github.com/YOUR-USERNAME/vapt-redteam-playbook/actions/workflows/ci.yml/badge.svg)
 ![Status](https://img.shields.io/badge/status-notes%20complete%20%7C%20labs%20in%20progress-orange)
